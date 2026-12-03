@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-02T18:04:33.624Z",
+ "fetchedAt": "2026-12-03T22:02:07.029Z",
  "sources": [
   {
    "name": "전남테크노파크 (JNTP)",
@@ -9,6 +9,9 @@
    "name": "SMTECH 사업공고",
    "url": "https://www.smtech.go.kr/front/ifg/no/notice02_list.do"
   }
+ ],
+ "errors": [
+  "SMTECH: fetch failed"
  ],
  "items": [
   {
@@ -656,7 +659,7 @@
    "category": "비R&D",
    "summary": null,
    "applyStart": "2026-08-19",
-   "applyEnd": "2026-12-24",
+   "applyEnd": "2026-12-14",
    "announcedAt": "2026-08-19",
    "url": "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view&bisProjAnnceIdx=A2026-000035"
   },
