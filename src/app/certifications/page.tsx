@@ -10,7 +10,7 @@ import DocViewButton from "@/components/DocViewButton";
 import AttachButton from "@/components/AttachButton";
 import { EditableTable, dateStr, type Col } from "@/components/EditableTable";
 
-const CAT_TONE: Record<string, "blue" | "amber" | "violet"> = { 인증: "blue", "면허·등록": "amber", "표창·수상": "violet" };
+const CAT_TONE: Record<string, "blue" | "amber" | "violet" | "cyan"> = { 인증: "blue", "면허·등록": "amber", "표창·수상": "violet", 교정: "cyan" };
 
 const EMPTY: Certification = {
   year: "", name: "", category: "인증", renewable: false, validUntil: null, renewalDue: null,
@@ -50,7 +50,7 @@ function CertInner({ data }: { data: Data }) {
         );
       },
     },
-    { key: "category", label: "구분", type: "select", options: ["인증", "면허·등록", "표창·수상"], view: (c) => <Badge tone={CAT_TONE[c.category] ?? "slate"}>{c.category}</Badge> },
+    { key: "category", label: "구분", type: "select", options: ["인증", "면허·등록", "표창·수상", "교정"], view: (c) => <Badge tone={CAT_TONE[c.category] ?? "slate"}>{c.category}</Badge> },
     { key: "renewable", label: "갱신 대상", type: "toggle", view: (c) => (c.renewable ? <Badge tone="amber">갱신</Badge> : "—") },
     { key: "rndRelated", label: "연구소 관련", type: "toggle", view: (c) => (c.rndRelated ? <Badge tone="green">연구소</Badge> : "—") },
     {
