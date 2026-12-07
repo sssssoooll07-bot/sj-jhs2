@@ -6,7 +6,7 @@ import { Badge, Empty, Section } from "@/components/ui";
 import { WithData } from "@/components/FileGate";
 import { useDataCtx } from "@/lib/data-context";
 import { EditableTable, dateStr, type Col } from "@/components/EditableTable";
-import type { Researcher, Employee } from "@/lib/excel";
+import { fmtDate, type Researcher, type Employee } from "@/lib/excel";
 
 /** 국가연구자번호는 보기 화면에서 마스킹 (개인정보 최소수집) */
 function mask(no: string | null): string {
@@ -33,10 +33,12 @@ function toRows(list: Researcher[]) {
 const EMP_COLS: Col<Employee>[] = [
   { key: "name", label: "성명" },
   { key: "joinedAt", label: "입사일", type: "date", nowrap: true },
+  { key: "leftAt", label: "퇴사일", type: "date", nowrap: true, view: (e) => (e.leftAt ? <span className="whitespace-nowrap text-slate-600">{fmtDate(e.leftAt)}</span> : <Badge tone="green">재직</Badge>) },
+  { key: "education", label: "최종학력", nowrap: true, placeholder: "예: 00대 기계공학 학사", view: (e) => e.education ?? "—" },
   { key: "rndLab", label: "기업부설연구소 연구원", type: "toggle", th: "기업부설연구소", view: (e) => (e.rndLab ? <Badge tone="green">연구원</Badge> : "—") },
   { key: "note", label: "비고", span: true },
 ];
-const empRow = (e: Employee) => ({ 성명: e.name, 입사일: dateStr(e.joinedAt), 기업부설연구소: e.rndLab ? "Y" : "", 비고: e.note });
+const empRow = (e: Employee) => ({ 성명: e.name, 입사일: dateStr(e.joinedAt), 퇴사일: dateStr(e.leftAt), 최종학력: e.education, 기업부설연구소: e.rndLab ? "Y" : "", 비고: e.note });
 
 function Field({ label, span, children }: { label: string; span?: boolean; children: React.ReactNode }) {
   return (
@@ -199,10 +201,11 @@ export default function ResearchersPage() {
             )}
 
             {view === "employees" && (
-            <Section title={`🏢 전체 직원 — ${data.employees.length}명`} sub="4대보험 사업장 가입자 명부 기준 전체 직원. '기업부설연구소' 열에 연구전담요원 여부가 표시됩니다.">
+            <Section title={`🏢 전체 직원 — ${data.employees.length}명`} sub="4대보험 사업장 가입자 명부 기준(2026-12-07 재직자). 입사일·퇴사일·최종학력을 관리하고, '기업부설연구소' 열에 연구전담요원 여부가 표시됩니다.">
               <EditableTable
                 rows={data.employees} cols={EMP_COLS} sheetName="전체직원" toSheetRow={empRow}
-                blank={{ name: "", joinedAt: null, rndLab: false, note: null }} requiredKey="name"
+                blank={{ name: "", joinedAt: null, leftAt: null, education: null, rndLab: false, note: null }} requiredKey="name"
+                sort={(a, b) => +(a.joinedAt ?? 0) - +(b.joinedAt ?? 0)} sortable
                 addLabel="직원 추가" entityLabel="직원" emptyMessage="등록된 직원이 없습니다."
               />
             </Section>
