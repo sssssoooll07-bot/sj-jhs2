@@ -26,7 +26,7 @@ export type Patent = {
 };
 export type Researcher = { name: string; position: string | null; degree: string | null; major: string | null; university: string | null; gradYear: string | null; researcherNo: string | null; company: string | null; note: string | null; active: boolean };
 export type Participant = { code: string; kind: string; name: string; org: string | null; position: string | null; role: string | null; note: string | null };
-export type Employee = { name: string; joinedAt: Date | null; leftAt: Date | null; education: string | null; rndLab: boolean; note: string | null };
+export type Employee = { name: string; joinedAt: Date | null; leftAt: Date | null; education: string | null; sciNo: string | null; rndLab: boolean; note: string | null };
 export type Certification = {
   year: string; name: string; category: string; renewable: boolean; validUntil: Date | null;
   renewalDue: Date | null; rndRelated: boolean; issuer: string | null; certNo: string | null;
@@ -242,7 +242,7 @@ export function parseWorkbook(bytes: ArrayBuffer | Uint8Array): Data {
 
   const employees: Employee[] = rows("전체직원")
     .filter((r) => s(r["성명"]))
-    .map((r) => ({ name: s(r["성명"])!, joinedAt: dt(r["입사일"]), leftAt: dt(r["퇴사일"]), education: s(r["최종학력"]), rndLab: yn(r["기업부설연구소"]), note: s(r["비고"]) }));
+    .map((r) => ({ name: s(r["성명"])!, joinedAt: dt(r["입사일"]), leftAt: dt(r["퇴사일"]), education: s(r["최종학력"]), sciNo: s(r["과학기술인번호"]), rndLab: yn(r["기업부설연구소"]), note: s(r["비고"]) }));
 
   const vendors: Vendor[] = rows("거래처")
     .filter((r) => s(r["거래처명"]))

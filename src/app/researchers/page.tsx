@@ -35,10 +35,11 @@ const EMP_COLS: Col<Employee>[] = [
   { key: "joinedAt", label: "입사일", type: "date", nowrap: true },
   { key: "leftAt", label: "퇴사일", type: "date", nowrap: true, view: (e) => (e.leftAt ? <span className="whitespace-nowrap text-slate-600">{fmtDate(e.leftAt)}</span> : <Badge tone="green">재직</Badge>) },
   { key: "education", label: "최종학력", nowrap: true, placeholder: "예: 00대 기계공학 학사", view: (e) => e.education ?? "—" },
+  { key: "sciNo", label: "과학기술인번호 (국가연구자번호)", nowrap: true, th: "과학기술인번호", placeholder: "예: 12345678", view: (e) => (e.sciNo ? <span className="font-mono text-slate-600">{mask(e.sciNo)}</span> : "—") },
   { key: "rndLab", label: "기업부설연구소 연구원", type: "toggle", th: "기업부설연구소", view: (e) => (e.rndLab ? <Badge tone="green">연구원</Badge> : "—") },
   { key: "note", label: "비고", span: true },
 ];
-const empRow = (e: Employee) => ({ 성명: e.name, 입사일: dateStr(e.joinedAt), 퇴사일: dateStr(e.leftAt), 최종학력: e.education, 기업부설연구소: e.rndLab ? "Y" : "", 비고: e.note });
+const empRow = (e: Employee) => ({ 성명: e.name, 입사일: dateStr(e.joinedAt), 퇴사일: dateStr(e.leftAt), 최종학력: e.education, 과학기술인번호: e.sciNo, 기업부설연구소: e.rndLab ? "Y" : "", 비고: e.note });
 
 function Field({ label, span, children }: { label: string; span?: boolean; children: React.ReactNode }) {
   return (
@@ -204,7 +205,7 @@ export default function ResearchersPage() {
             <Section title={`🏢 전체 직원 — ${data.employees.length}명`} sub="4대보험 사업장 가입자 명부 기준(2026-12-07 재직자). 입사일·퇴사일·최종학력을 관리하고, '기업부설연구소' 열에 연구전담요원 여부가 표시됩니다.">
               <EditableTable
                 rows={data.employees} cols={EMP_COLS} sheetName="전체직원" toSheetRow={empRow}
-                blank={{ name: "", joinedAt: null, leftAt: null, education: null, rndLab: false, note: null }} requiredKey="name"
+                blank={{ name: "", joinedAt: null, leftAt: null, education: null, sciNo: null, rndLab: false, note: null }} requiredKey="name"
                 sort={(a, b) => +(a.joinedAt ?? 0) - +(b.joinedAt ?? 0)} sortable
                 addLabel="직원 추가" entityLabel="직원" emptyMessage="등록된 직원이 없습니다."
               />
