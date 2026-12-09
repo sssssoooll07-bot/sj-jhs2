@@ -8,13 +8,6 @@ import { useDataCtx } from "@/lib/data-context";
 import { EditableTable, dateStr, type Col } from "@/components/EditableTable";
 import { fmtDate, type Researcher, type Employee } from "@/lib/excel";
 
-/** 국가연구자번호는 보기 화면에서 마스킹 (개인정보 최소수집) */
-function mask(no: string | null): string {
-  if (!no) return "—";
-  if (no.length <= 4) return "****";
-  return no.slice(0, 2) + "*".repeat(no.length - 4) + no.slice(-2);
-}
-
 const EMPTY: Researcher = {
   name: "", position: null, degree: null, major: null, university: null,
   gradYear: null, researcherNo: null, company: "신정개발", note: null, active: true,
@@ -183,7 +176,7 @@ export default function ResearchersPage() {
                             <td className="text-xs">{r.major ?? "—"}</td>
                             <td className="text-xs">{r.university ?? "—"}</td>
                             <td className="text-xs">{r.gradYear ?? "—"}</td>
-                            <td className="font-mono text-xs">{mask(r.researcherNo)}</td>
+                            <td className="font-mono text-xs">{r.researcherNo ?? "—"}</td>
                             <td><Badge tone={r.company === "신정개발" ? "blue" : "violet"}>{r.company}</Badge></td>
                             <td className="max-w-56 text-xs text-slate-400">{r.note ?? "—"}</td>
                             <td className="text-right">

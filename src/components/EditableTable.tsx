@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 import { Empty } from "@/components/ui";
 import { fmtDate } from "@/lib/excel";
@@ -78,6 +78,7 @@ export function EditableTable<T extends Record<string, unknown>>({
   const [modal, setModal] = useState<{ r: T; isNew: boolean; index: number } | null>(null);
   const [saving, setSaving] = useState(false);
   const [sortBy, setSortBy] = useState<{ key: string; dir: 1 | -1 } | null>(null); // 머리글 클릭 정렬
+  const downRef = useRef<{ x: number; y: number } | null>(null); // 행 클릭 vs 드래그 구분
 
   async function commit(list: T[]) {
     setSaving(true);
@@ -151,7 +152,15 @@ export function EditableTable<T extends Record<string, unknown>>({
             </thead>
             <tbody>
               {visible.map(({ r, i }) => (
-                <tr key={i} onClick={() => { if (onRowClick) onRowClick(r); else if (rowClickEdits) setModal({ r: { ...r }, isNew: false, index: i }); }} className={`hover:bg-slate-50 ${onRowClick || rowClickEdits ? "cursor-pointer" : ""}`}>
+                <tr key={i}
+                  onMouseDown={(e) => { downRef.current = { x: e.clientX, y: e.clientY }; }}
+                  onClick={(e) => {
+                    const d = downRef.current;
+                    if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6) return; // 드래그는 무시
+                    if (window.getSelection()?.toString()) return; // 텍스트 선택 중이면 무시
+                    if (onRowClick) onRowClick(r); else if (rowClickEdits) setModal({ r: { ...r }, isNew: false, index: i });
+                  }}
+                  className={`hover:bg-slate-50 ${onRowClick || rowClickEdits ? "cursor-pointer" : ""}`}>
                   {tableCols.map((c, ci) => (
                     <td key={ci} className={`${c.align === "right" ? "text-right" : c.align === "center" ? "text-center" : ""} ${c.nowrap ? "whitespace-nowrap" : ""}`}>
                       {c.view ? c.view(r) : cellText(r[c.key], c.type)}
