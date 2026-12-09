@@ -35,7 +35,7 @@ const EMP_COLS: Col<Employee>[] = [
   { key: "joinedAt", label: "입사일", type: "date", nowrap: true },
   { key: "leftAt", label: "퇴사일", type: "date", nowrap: true, view: (e) => (e.leftAt ? <span className="whitespace-nowrap text-slate-600">{fmtDate(e.leftAt)}</span> : <Badge tone="green">재직</Badge>) },
   { key: "education", label: "최종학력", nowrap: true, placeholder: "예: 00대 기계공학 학사", view: (e) => e.education ?? "—" },
-  { key: "sciNo", label: "과학기술인번호 (국가연구자번호)", nowrap: true, th: "과학기술인번호", placeholder: "예: 12345678", view: (e) => (e.sciNo ? <span className="font-mono text-slate-600">{mask(e.sciNo)}</span> : "—") },
+  { key: "sciNo", label: "과학기술인번호 (국가연구자번호)", nowrap: true, th: "과학기술인번호", placeholder: "예: 12345678", view: (e) => (e.sciNo ? <span className="font-mono text-slate-600">{e.sciNo}</span> : "—") },
   { key: "rndLab", label: "기업부설연구소 연구원", type: "toggle", th: "기업부설연구소", view: (e) => (e.rndLab ? <Badge tone="green">연구원</Badge> : "—") },
   { key: "note", label: "비고", span: true },
 ];
