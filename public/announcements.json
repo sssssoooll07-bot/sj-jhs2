@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-09T07:34:09.648Z",
+ "fetchedAt": "2026-12-10T11:10:45.967Z",
  "sources": [
   {
    "name": "전남테크노파크 (JNTP)",
@@ -9,9 +9,6 @@
    "name": "SMTECH 사업공고",
    "url": "https://www.smtech.go.kr/front/ifg/no/notice02_list.do"
   }
- ],
- "errors": [
-  "SMTECH: fetch failed"
  ],
  "items": [
   {
@@ -631,6 +628,17 @@
    "url": "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view&bisProjAnnceIdx=A2026-000035"
   },
   {
+   "source": "JNTP",
+   "agency": "전남테크노파크",
+   "title": "2026년 전남 지역특화형 스마트공장(식품, 바이오) 구축지원사업(기초) 공고(3차)",
+   "category": "비R&D",
+   "summary": null,
+   "applyStart": "2026-12-08",
+   "applyEnd": "2026-12-18",
+   "announcedAt": "2026-12-10",
+   "url": "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view&bisProjAnnceIdx=A2026-000089"
+  },
+  {
    "source": "SMTECH",
    "agency": "SMTECH",
    "title": "2027년 신성장 분야 혁신기업 육성 &#034;신안보 분야&#034; 참여기업 모집공고",
@@ -706,6 +714,17 @@
    "applyEnd": "2026-12-31",
    "announcedAt": "2026-10-01",
    "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02847&buclCd=S6041&dtlAncmSn=12&schdSe=MO5005&aplySn=1&searchCondition=&searchKeyword=&pageIndex=1"
+  },
+  {
+   "source": "JNTP",
+   "agency": "전남테크노파크",
+   "title": "2026년 뿌리산업 선도기업 육성사업 신규지원 공고(4차)",
+   "category": "비R&D",
+   "summary": null,
+   "applyStart": "2026-12-10",
+   "applyEnd": "2027-01-13",
+   "announcedAt": "2026-12-09",
+   "url": "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view&bisProjAnnceIdx=A2026-000088"
   }
  ]
 }
