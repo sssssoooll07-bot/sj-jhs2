@@ -134,8 +134,11 @@ export default function PatentsPage() {
     const full = norm(p.title);
     const byFull = full.length >= 6 ? findIn(full) : null;
     if (byFull) return byFull;
-    const prefix = full.slice(0, 5);
-    return prefix.length >= 4 ? findIn(prefix) : null;
+    // 앞부분만 조금 겹치는 느슨한 매칭은 다른 특허의 파일을 잘못 가져올 수 있어,
+    // 특허명칭의 대부분(70% 이상, 최소 8자)이 일치할 때만 연결한다.
+    const need = Math.max(8, Math.round(full.length * 0.7));
+    const prefix = full.slice(0, need);
+    return need <= full.length && prefix.length >= 8 ? findIn(prefix) : null;
   };
 
   const cols: Col<Patent>[] = [
