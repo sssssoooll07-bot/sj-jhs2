@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-13T09:56:27.125Z",
+ "fetchedAt": "2026-12-14T10:35:35.717Z",
  "sources": [
   {
    "name": "전남테크노파크 (JNTP)",
@@ -637,6 +637,17 @@
    "applyEnd": "2026-12-18",
    "announcedAt": "2026-12-10",
    "url": "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view&bisProjAnnceIdx=A2026-000089"
+  },
+  {
+   "source": "JNTP",
+   "agency": "전남테크노파크",
+   "title": "2027년 전남 친환경 HDPE 소형어선 규제자유특구 안착화지원",
+   "category": "비R&D",
+   "summary": null,
+   "applyStart": "2026-12-14",
+   "applyEnd": "2026-12-29",
+   "announcedAt": "2026-12-14",
+   "url": "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view&bisProjAnnceIdx=A2026-000090"
   },
   {
    "source": "SMTECH",
