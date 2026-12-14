@@ -145,7 +145,7 @@ export default function PatentsPage() {
     { key: "category", label: "유형", type: "select", options: [...IP_TYPES], th: "유형", nowrap: true, view: (p) => <Badge tone={ipTone(p.category)}>{p.category}</Badge> },
     { key: "status", label: "상태", type: "select", options: ["등록완료", "출원완료"], view: (p) => <StatusBadge status={p.status} /> },
     {
-      key: "title", label: "특허 명칭", span: true,
+      key: "title", label: "특허 명칭", span: true, minWidth: "16rem",
       view: (p) => {
         const cert = findCert(p);
         const name = <>{p.title} {p.isPCT && <Badge tone="cyan">PCT</Badge>}</>;

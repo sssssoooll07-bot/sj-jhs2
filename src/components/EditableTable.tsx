@@ -18,6 +18,7 @@ export type Col<T> = {
   view?: (r: T) => React.ReactNode; // 보기 셀 커스텀
   align?: "left" | "right" | "center";
   nowrap?: boolean; // 보기 테이블에서 줄바꿈 방지(한 줄 표시)
+  minWidth?: string; // 보기 테이블 열 최소 너비(예: "15rem")
   th?: string;
   placeholder?: string;
   datalist?: string[]; // 자유 입력 + 추천 목록(제안) — 텍스트 입력에 <datalist>로 제공
@@ -138,10 +139,11 @@ export function EditableTable<T extends Record<string, unknown>>({
               <tr>
                 {tableCols.map((c, ci) => {
                   const alignCls = c.align === "right" ? "text-right" : c.align === "center" ? "text-center" : "";
-                  if (!sortable) return <th key={ci} className={alignCls}>{c.th ?? c.label}</th>;
+                  const thStyle = c.minWidth ? { minWidth: c.minWidth } : undefined;
+                  if (!sortable) return <th key={ci} className={alignCls} style={thStyle}>{c.th ?? c.label}</th>;
                   const on = sortBy?.key === c.key;
                   return (
-                    <th key={ci} className={`${alignCls} cursor-pointer select-none hover:text-blue-600`} title="클릭하여 정렬"
+                    <th key={ci} style={thStyle} className={`${alignCls} cursor-pointer select-none hover:text-blue-600`} title="클릭하여 정렬"
                       onClick={() => setSortBy((s) => (s?.key === c.key ? { key: c.key, dir: s.dir === 1 ? -1 : 1 } : { key: c.key, dir: 1 }))}>
                       <span className="inline-flex items-center gap-0.5">{c.th ?? c.label}<span className={`text-[10px] ${on ? "text-blue-600" : "text-slate-300"}`}>{on ? (sortBy!.dir === 1 ? "▲" : "▼") : "↕"}</span></span>
                     </th>
@@ -162,7 +164,7 @@ export function EditableTable<T extends Record<string, unknown>>({
                   }}
                   className={`hover:bg-slate-50 ${onRowClick || rowClickEdits ? "cursor-pointer" : ""}`}>
                   {tableCols.map((c, ci) => (
-                    <td key={ci} className={`${c.align === "right" ? "text-right" : c.align === "center" ? "text-center" : ""} ${c.nowrap ? "whitespace-nowrap" : ""}`}>
+                    <td key={ci} style={c.minWidth ? { minWidth: c.minWidth } : undefined} className={`${c.align === "right" ? "text-right" : c.align === "center" ? "text-center" : ""} ${c.nowrap ? "whitespace-nowrap" : ""}`}>
                       {c.view ? c.view(r) : cellText(r[c.key], c.type)}
                     </td>
                   ))}
