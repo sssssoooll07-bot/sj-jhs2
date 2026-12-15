@@ -128,11 +128,14 @@ export default function PatentsPage() {
       if (!q) return null;
       return cands.find((d) => norm(d.name).includes(q)) ?? null;
     };
-    // 1) 등록번호 → 2) 특허명 전체 → 3) 앞 5글자(순서대로 더 느슨하게)
+    // 1) 등록번호 → 2) 출원번호 → 3) 특허명 전체 → 4) 특허명 대부분(70%)
     const byNum = p.regNumber ? findIn(p.regNumber) : null;
     if (byNum) return byNum;
+    // 출원사실증명원 등은 파일명에 출원번호가 들어가므로 출원번호로도 연결
+    const byApp = p.appNumber ? findIn(p.appNumber) : null;
+    if (byApp) return byApp;
     const full = norm(p.title);
-    const byFull = full.length >= 6 ? findIn(full) : null;
+    const byFull = full.length >= 4 ? findIn(full) : null;
     if (byFull) return byFull;
     // 앞부분만 조금 겹치는 느슨한 매칭은 다른 특허의 파일을 잘못 가져올 수 있어,
     // 특허명칭의 대부분(70% 이상, 최소 8자)이 일치할 때만 연결한다.
