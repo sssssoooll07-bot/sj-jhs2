@@ -89,9 +89,10 @@ export default function DashboardCalendar({ data }: { data: Data }) {
   while (cells.length % 7) cells.push(null);
   const todayKey = keyOf(new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
 
-  // 다가오는 일정: 미처리 + D-14 이내 (사용자 일정 + 과제 마감)
+  // 다가오는 일정: D-14 이내 (완료 처리한 것도 취소선으로 표시, 미처리를 위로)
   const upcoming = useMemo(
-    () => allEvents.filter((e) => !e.done && daysUntil(e.date) >= 0 && daysUntil(e.date) <= 14).sort((a, b) => +a.date - +b.date),
+    () => allEvents.filter((e) => daysUntil(e.date) >= 0 && daysUntil(e.date) <= 14)
+      .sort((a, b) => (a.done === b.done ? +a.date - +b.date : a.done ? 1 : -1)),
     [allEvents],
   );
 
@@ -201,8 +202,8 @@ export default function DashboardCalendar({ data }: { data: Data }) {
               {upcoming.map((e, i) => (
                 <li key={i} className="flex items-start gap-2 px-2.5 py-2 hover:bg-slate-50">
                   {e.kind === "user" ? (
-                    <button onClick={() => toggleDone(e.idx)} disabled={saving} title="처리 완료로 표시"
-                      className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border border-slate-300 text-[10px] text-transparent transition-colors hover:border-emerald-500 hover:text-emerald-500">✓</button>
+                    <button onClick={() => toggleDone(e.idx)} disabled={saving} title={e.done ? "처리 완료 해제" : "처리 완료로 표시"}
+                      className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border text-[10px] transition-colors ${e.done ? "border-emerald-500 bg-emerald-500 text-white" : "border-slate-300 text-transparent hover:border-emerald-500 hover:text-emerald-500"}`}>✓</button>
                   ) : (
                     <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center text-[11px]" title="과제 마감">🏁</span>
                   )}
@@ -212,7 +213,7 @@ export default function DashboardCalendar({ data }: { data: Data }) {
                       <Dday days={daysUntil(e.date)} />
                       <span className="whitespace-nowrap text-[11px] text-slate-400">{fmtDate(e.date)}</span>
                     </div>
-                    <span className="truncate text-sm text-slate-700">{e.kind === "project" ? `🏁 ${e.title}` : e.title}</span>
+                    <span className={`truncate text-sm ${e.done ? "text-slate-400 line-through" : "text-slate-700"}`}>{e.kind === "project" ? `🏁 ${e.title}` : e.title}</span>
                     {e.note && <span className="truncate text-[11px] text-slate-400">{e.note}</span>}
                   </button>
                 </li>
