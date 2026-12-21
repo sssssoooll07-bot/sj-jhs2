@@ -23,8 +23,7 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
   const [showRestore, setShowRestore] = useState(false);
   const [showUsage, setShowUsage] = useState(false); // true면 전체보기(일자순)
   const [selCat, setSelCat] = useState<string | null>(null); // 선택한 비목(비목별 입력)
-  const [selItem, setSelItem] = useState<string | null>(null); // 선택한 세부항목(회의비/여비/소모품비 등)
-  useEffect(() => { setShowRestore(false); setShowUsage(false); setSelCat(null); setSelItem(null); }, [p.code]);
+  useEffect(() => { setShowRestore(false); setShowUsage(false); setSelCat(null); }, [p.code]);
 
   const now = new Date();
   const todayUTC = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
@@ -116,7 +115,7 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
   const noVat = (cat?: string | null) => (cat ?? "").includes("여비");
   const USAGE_COLS: Col<BudgetUsage>[] = [
     { key: "usedAt", label: "집행일", type: "date", nowrap: true },
-    { key: "desc", label: "적요(사용내역)", span: true, datalist: (selCat ? details.filter((d) => d.category === selCat) : details).map((d) => d.item).filter(Boolean) as string[] },
+    { key: "desc", label: "적요(사용내역)", span: true, filter: true, datalist: (selCat ? details.filter((d) => d.category === selCat) : details).map((d) => d.item).filter(Boolean) as string[] },
     { key: "payee", label: "거래처(지급처)", th: "거래처", nowrap: true, view: (u) => u.payee ?? "—" },
     {
       key: "amountKWon", label: "공급가액(원) — 입력하면 부가세·총액 자동", type: "money", align: "center", th: "공급가", nowrap: true, placeholder: "공급가 입력",
@@ -223,18 +222,18 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
             {items.filter((b) => b.category && !isInKind(b.category)).map((b) => {
               const on = !showUsage && selCat === b.category;
               return (
-                <button key={b.category} onClick={() => { setSelCat(b.category); setShowUsage(false); setSelItem(null); }}
+                <button key={b.category} onClick={() => { setSelCat(b.category); setShowUsage(false); }}
                   className={`rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors ${on ? "border-blue-500 bg-blue-50 text-blue-700" : "border-slate-300 bg-white text-slate-600 hover:bg-slate-50"}`}>
                   {b.category}
                 </button>
               );
             })}
-            <button onClick={() => { setShowUsage(true); setSelCat(null); setSelItem(null); }}
+            <button onClick={() => { setShowUsage(true); setSelCat(null); }}
               className={`rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors ${showUsage ? "border-blue-500 bg-blue-50 text-blue-700" : "border-slate-300 bg-white text-slate-600 hover:bg-slate-50"}`}>
               전체보기 (일자순)
             </button>
             {(showUsage || selCat) && (
-              <button onClick={() => { setShowUsage(false); setSelCat(null); setSelItem(null); }}
+              <button onClick={() => { setShowUsage(false); setSelCat(null); }}
                 className="rounded-md border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-500 hover:bg-slate-50">
                 접기 ▲
               </button>
@@ -242,21 +241,10 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
           </div>
         </div>
 
-        {/* 세부항목 필터 (선택 비목에 세부내역이 있을 때: 회의비·여비·소모품비 등) */}
-        {selCat && !showUsage && detailCats.includes(selCat) && (
-          <div className="mb-3 flex flex-wrap items-center gap-1">
-            <span className="mr-1 text-[11px] font-semibold text-slate-400">세부항목</span>
-            <button onClick={() => setSelItem(null)}
-              className={`rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors ${!selItem ? "border-indigo-500 bg-indigo-50 text-indigo-700" : "border-slate-300 bg-white text-slate-600 hover:bg-slate-50"}`}>전체</button>
-            {details.filter((d) => d.category === selCat && d.item).map((d) => (
-              <button key={d.item} onClick={() => setSelItem(d.item)}
-                className={`rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors ${selItem === d.item ? "border-indigo-500 bg-indigo-50 text-indigo-700" : "border-slate-300 bg-white text-slate-600 hover:bg-slate-50"}`}>{d.item}</button>
-            ))}
-          </div>
-        )}
 
         {showUsage ? (
           <EditableTable
+            key="all"
             rows={data.budgetUsages} rowFilter={(u) => u.code === p.code && u.category !== RESTORE_CAT} cols={ALL_USAGE_COLS}
             sort={(a, b) => +(a.usedAt ?? 0) - +(b.usedAt ?? 0)}
             sheetName="사업비사용내역" toSheetRow={usageRow} blank={{ code: p.code, category: "", usedAt: todayUTC, desc: null, payee: null, amountKWon: null, vatKWon: null, grossKWon: null, note: null }}
@@ -265,11 +253,12 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
           />
         ) : selCat ? (
           <EditableTable
-            rows={data.budgetUsages} rowFilter={(u) => u.code === p.code && u.category === selCat && (!selItem || norm(u.desc).includes(norm(selItem)))} cols={USAGE_COLS}
+            key={selCat}
+            rows={data.budgetUsages} rowFilter={(u) => u.code === p.code && u.category === selCat} cols={USAGE_COLS}
             sort={(a, b) => +(a.usedAt ?? 0) - +(b.usedAt ?? 0)}
-            sheetName="사업비사용내역" toSheetRow={usageRow} blank={{ code: p.code, category: selCat, usedAt: todayUTC, desc: selItem, payee: null, amountKWon: null, vatKWon: null, grossKWon: null, note: null }}
-            requiredKey="category" addLabel={`${selItem ?? selCat} 사용내역 추가`} entityLabel="사용내역"
-            emptyMessage={`'${selItem ?? selCat}' 사용내역이 없습니다. '${selItem ?? selCat} 사용내역 추가'로 기록하세요.`}
+            sheetName="사업비사용내역" toSheetRow={usageRow} blank={{ code: p.code, category: selCat, usedAt: todayUTC, desc: null, payee: null, amountKWon: null, vatKWon: null, grossKWon: null, note: null }}
+            requiredKey="category" addLabel={`${selCat} 사용내역 추가`} entityLabel="사용내역"
+            emptyMessage={`'${selCat}' 사용내역이 없습니다. '${selCat} 사용내역 추가'로 기록하세요.`}
           />
         ) : (
           <p className="py-5 text-center text-sm text-slate-400">위 표에서 비목을 클릭하거나 위 탭에서 선택하면 해당 비목의 사용내역을 입력할 수 있습니다. · [전체보기 (일자순)]로 전체를 날짜순으로 확인하세요.</p>

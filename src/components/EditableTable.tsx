@@ -19,6 +19,7 @@ export type Col<T> = {
   align?: "left" | "right" | "center";
   nowrap?: boolean; // 보기 테이블에서 줄바꿈 방지(한 줄 표시)
   minWidth?: string; // 보기 테이블 열 최소 너비(예: "15rem")
+  filter?: boolean; // 머리글에 값 드롭다운 필터 표시(해당 열 값으로 행 필터)
   th?: string;
   placeholder?: string;
   datalist?: string[]; // 자유 입력 + 추천 목록(제안) — 텍스트 입력에 <datalist>로 제공
@@ -80,6 +81,7 @@ export function EditableTable<T extends Record<string, unknown>>({
   const [saving, setSaving] = useState(false);
   const [sortBy, setSortBy] = useState<{ key: string; dir: 1 | -1 } | null>(null); // 머리글 클릭 정렬
   const downRef = useRef<{ x: number; y: number } | null>(null); // 행 클릭 vs 드래그 구분
+  const [colFilter, setColFilter] = useState<Record<string, string>>({}); // 열 머리글 값 필터
 
   async function commit(list: T[]) {
     setSaving(true);
@@ -97,7 +99,10 @@ export function EditableTable<T extends Record<string, unknown>>({
 
   const tableCols = cols.filter((c) => !c.hide);
   const formCols = cols.filter((c) => c.editable !== false);
-  const visible = rows.map((r, i) => ({ r, i })).filter(({ r }) => !rowFilter || rowFilter(r));
+  const base = rows.map((r, i) => ({ r, i })).filter(({ r }) => !rowFilter || rowFilter(r));
+  const cellStr = (r: T, key: string) => String((r as Record<string, unknown>)[key] ?? "").trim();
+  const optsFor = (key: string) => Array.from(new Set(base.map(({ r }) => cellStr(r, key)).filter(Boolean))).sort((a, b) => a.localeCompare(b, "ko"));
+  const visible = base.filter(({ r }) => Object.entries(colFilter).every(([k, v]) => !v || cellStr(r, k) === v));
   if (sortBy) {
     const { key, dir } = sortBy;
     visible.sort((a, b) => {
@@ -123,7 +128,7 @@ export function EditableTable<T extends Record<string, unknown>>({
         <div className={`flex items-center gap-2 ${collapsed ? "" : "mb-4"}`}>
           {toolbarLeft}
           {!ro && (
-            <button onClick={() => setModal({ r: { ...blank }, isNew: true, index: -1 })} className="inline-flex items-center gap-1 rounded-md bg-blue-600 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-blue-700">
+            <button onClick={() => { const b = { ...blank } as Record<string, unknown>; for (const [k, v] of Object.entries(colFilter)) if (v) b[k] = v; setModal({ r: b as T, isNew: true, index: -1 }); }} className="inline-flex items-center gap-1 rounded-md bg-blue-600 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-blue-700">
               <Plus className="h-3.5 w-3.5" /> {addLabel}
             </button>
           )}
@@ -140,12 +145,22 @@ export function EditableTable<T extends Record<string, unknown>>({
                 {tableCols.map((c, ci) => {
                   const alignCls = c.align === "right" ? "text-right" : c.align === "center" ? "text-center" : "";
                   const thStyle = c.minWidth ? { minWidth: c.minWidth } : undefined;
-                  if (!sortable) return <th key={ci} className={alignCls} style={thStyle}>{c.th ?? c.label}</th>;
+                  const filterSel = c.filter ? (
+                    <select value={colFilter[c.key] ?? ""} onClick={(e) => e.stopPropagation()} onMouseDown={(e) => e.stopPropagation()}
+                      onChange={(e) => setColFilter((f) => ({ ...f, [c.key]: e.target.value }))}
+                      className="mt-1 block w-full max-w-[11rem] rounded border border-slate-200 bg-white px-1 py-0.5 text-[11px] font-normal text-slate-600">
+                      <option value="">전체</option>
+                      {optsFor(c.key).map((o) => <option key={o} value={o}>{o}</option>)}
+                    </select>
+                  ) : null;
+                  if (!sortable) return <th key={ci} className={alignCls} style={thStyle}>{c.th ?? c.label}{filterSel}</th>;
                   const on = sortBy?.key === c.key;
                   return (
-                    <th key={ci} style={thStyle} className={`${alignCls} cursor-pointer select-none hover:text-blue-600`} title="클릭하여 정렬"
-                      onClick={() => setSortBy((s) => (s?.key === c.key ? { key: c.key, dir: s.dir === 1 ? -1 : 1 } : { key: c.key, dir: 1 }))}>
-                      <span className="inline-flex items-center gap-0.5">{c.th ?? c.label}<span className={`text-[10px] ${on ? "text-blue-600" : "text-slate-300"}`}>{on ? (sortBy!.dir === 1 ? "▲" : "▼") : "↕"}</span></span>
+                    <th key={ci} style={thStyle} className={`${alignCls} select-none`}>
+                      <span className="inline-flex cursor-pointer items-center gap-0.5 hover:text-blue-600" title="클릭하여 정렬"
+                        onClick={() => setSortBy((s) => (s?.key === c.key ? { key: c.key, dir: s.dir === 1 ? -1 : 1 } : { key: c.key, dir: 1 }))}>
+                        {c.th ?? c.label}<span className={`text-[10px] ${on ? "text-blue-600" : "text-slate-300"}`}>{on ? (sortBy!.dir === 1 ? "▲" : "▼") : "↕"}</span></span>
+                      {filterSel}
                     </th>
                   );
                 })}
