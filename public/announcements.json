@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-21T01:56:13.215Z",
+ "fetchedAt": "2026-12-22T03:44:20.944Z",
  "sources": [
   {
    "name": "전남테크노파크 (JNTP)",
@@ -463,17 +463,6 @@
    "url": "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view&bisProjAnnceIdx=A2026-000043"
   },
   {
-   "source": "SMTECH",
-   "agency": "SMTECH",
-   "title": "2026년 중소기업 연구인력지원사업(파견) 10월 공고",
-   "category": "공공연연구인력파견지원(참여기업접수용)",
-   "summary": null,
-   "applyStart": "2026-10-01",
-   "applyEnd": "2026-10-31",
-   "announcedAt": "2026-10-01",
-   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02847&buclCd=S6041&dtlAncmSn=10&schdSe=MO5005&aplySn=1&searchCondition=&searchKeyword=&pageIndex=1"
-  },
-  {
    "source": "JNTP",
    "agency": "전남테크노파크",
    "title": "전라남도 산업기술정책기획사업 제3차 주관기관 모집 공고",
@@ -485,28 +474,6 @@
    "url": "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view&bisProjAnnceIdx=A2026-000082"
   },
   {
-   "source": "SMTECH",
-   "agency": "SMTECH",
-   "title": "2026년 제7차 중소기업 R&D 전담은행 투자지원 추천기업(기술사업화 패키지 및 TIPA ValueUP) 모집 공고",
-   "category": "전담은행 투자설명회(IR)",
-   "summary": null,
-   "applyStart": "2026-10-14",
-   "applyEnd": "2026-11-05",
-   "announcedAt": "2026-10-14",
-   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02883&buclCd=S9171&dtlAncmSn=1&schdSe=MO5005&aplySn=1&searchCondition=&searchKeyword=&pageIndex=1"
-  },
-  {
-   "source": "SMTECH",
-   "agency": "SMTECH",
-   "title": "2026년 중소기업기술개발지원사업 모의평가 프로그램 접수 공고",
-   "category": "중소기업R&D 모의평가 프로그램",
-   "summary": null,
-   "applyStart": "2026-10-29",
-   "applyEnd": "2026-11-05",
-   "announcedAt": "2026-10-19",
-   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02882&buclCd=S9I01&dtlAncmSn=1&schdSe=MO5005&aplySn=1&searchCondition=&searchKeyword=&pageIndex=1"
-  },
-  {
    "source": "JNTP",
    "agency": "전남테크노파크",
    "title": "2026년 전남 중소기업 연구조직 설립 및 R&D 기획지원 사업 4차 공고",
@@ -516,17 +483,6 @@
    "applyEnd": "2026-11-06",
    "announcedAt": "2026-11-02",
    "url": "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view&bisProjAnnceIdx=A2026-000083"
-  },
-  {
-   "source": "SMTECH",
-   "agency": "SMTECH",
-   "title": "2026년도 제2차 한국무역보험공사 연계 수출지원프로그램 시행계획 안내",
-   "category": "수출지원프로그램",
-   "summary": null,
-   "applyStart": "2026-10-01",
-   "applyEnd": "2026-11-10",
-   "announcedAt": "2026-10-01",
-   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02881&buclCd=S9121&dtlAncmSn=1&schdSe=MO5005&aplySn=1&searchCondition=&searchKeyword=&pageIndex=1"
   },
   {
    "source": "JNTP",
@@ -652,28 +608,6 @@
   {
    "source": "SMTECH",
    "agency": "SMTECH",
-   "title": "2027년 신성장 분야 혁신기업 육성 &#034;신안보 분야&#034; 참여기업 모집공고",
-   "category": "신안보 분야",
-   "summary": null,
-   "applyStart": "2026-12-07",
-   "applyEnd": "2026-12-30",
-   "announcedAt": "2026-12-07",
-   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02885&buclCd=S9J01&dtlAncmSn=1&schdSe=MO5005&aplySn=1&searchCondition=&searchKeyword=&pageIndex=1"
-  },
-  {
-   "source": "SMTECH",
-   "agency": "SMTECH",
-   "title": "2027년 신성장 분야 혁신기업 육성 &#034;신약개발&#034; 참여기업 모집공고",
-   "category": "K-제약바이오 프론티어(신약개발)",
-   "summary": null,
-   "applyStart": "2026-12-07",
-   "applyEnd": "2026-12-30",
-   "announcedAt": "2026-12-07",
-   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02887&buclCd=S9J02&dtlAncmSn=1&schdSe=MO5005&aplySn=1&searchCondition=&searchKeyword=&pageIndex=1"
-  },
-  {
-   "source": "SMTECH",
-   "agency": "SMTECH",
    "title": "2027년 신성장 분야 혁신기업 육성 &#034;제약바이오-디지털헬스 의료기기&#034; 참여기업 모집공고",
    "category": "K-제약바이오 프론티어(디지털헬스 의료기기)",
    "summary": null,
@@ -692,6 +626,28 @@
    "applyEnd": "2026-12-30",
    "announcedAt": "2026-12-07",
    "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02888&buclCd=S9J04&dtlAncmSn=1&schdSe=MO5005&aplySn=1&searchCondition=&searchKeyword=&pageIndex=1"
+  },
+  {
+   "source": "SMTECH",
+   "agency": "SMTECH",
+   "title": "2027년 신성장 분야 혁신기업 육성 &#034;신약개발&#034; 참여기업 모집공고",
+   "category": "K-제약바이오 프론티어(신약개발)",
+   "summary": null,
+   "applyStart": "2026-12-07",
+   "applyEnd": "2026-12-30",
+   "announcedAt": "2026-12-07",
+   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02887&buclCd=S9J02&dtlAncmSn=1&schdSe=MO5005&aplySn=1&searchCondition=&searchKeyword=&pageIndex=1"
+  },
+  {
+   "source": "SMTECH",
+   "agency": "SMTECH",
+   "title": "2027년 신성장 분야 혁신기업 육성 &#034;신안보 분야&#034; 참여기업 모집공고",
+   "category": "신안보 분야",
+   "summary": null,
+   "applyStart": "2026-12-07",
+   "applyEnd": "2026-12-30",
+   "announcedAt": "2026-12-07",
+   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02885&buclCd=S9J01&dtlAncmSn=1&schdSe=MO5005&aplySn=1&searchCondition=&searchKeyword=&pageIndex=1"
   },
   {
    "source": "JNTP",
@@ -736,6 +692,83 @@
    "applyEnd": "2027-01-13",
    "announcedAt": "2026-12-09",
    "url": "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view&bisProjAnnceIdx=A2026-000088"
+  },
+  {
+   "source": "SMTECH",
+   "agency": "SMTECH",
+   "title": "2027년도 5극3특 성장엔진 사업화 지원사업 모집 공고 (대경권)",
+   "category": "5극3특 성장엔진 사업화 지원(대경권)",
+   "summary": null,
+   "applyStart": "2027-01-11",
+   "applyEnd": "2027-01-22",
+   "announcedAt": "2026-12-21",
+   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02889&buclCd=S8041&dtlAncmSn=1&schdSe=MO5005&aplySn=1&searchCondition=&searchKeyword=&pageIndex=1"
+  },
+  {
+   "source": "SMTECH",
+   "agency": "SMTECH",
+   "title": "2027년도 5극3특 성장엔진 사업화 지원사업 모집 공고 (동남권)",
+   "category": "5극3특 성장엔진 사업화 지원(동남권)",
+   "summary": null,
+   "applyStart": "2027-01-11",
+   "applyEnd": "2027-01-22",
+   "announcedAt": "2026-12-21",
+   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02891&buclCd=S8042&dtlAncmSn=1&schdSe=MO5005&aplySn=1&searchCondition=&searchKeyword=&pageIndex=1"
+  },
+  {
+   "source": "SMTECH",
+   "agency": "SMTECH",
+   "title": "2027년도 5극3특 성장엔진 사업화 지원사업 모집 공고 (서남권)",
+   "category": "5극3특 성장엔진 사업화 지원(서남권)",
+   "summary": null,
+   "applyStart": "2027-01-11",
+   "applyEnd": "2027-01-22",
+   "announcedAt": "2026-12-21",
+   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02890&buclCd=S8043&dtlAncmSn=1&schdSe=MO5005&aplySn=1&searchCondition=&searchKeyword=&pageIndex=1"
+  },
+  {
+   "source": "SMTECH",
+   "agency": "SMTECH",
+   "title": "2027년도 5극3특 성장엔진 사업화 지원사업 모집 공고 (제주도)",
+   "category": "5극3특 성장엔진 사업화 지원(제주도)",
+   "summary": null,
+   "applyStart": "2027-01-11",
+   "applyEnd": "2027-01-22",
+   "announcedAt": "2026-12-21",
+   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02895&buclCd=S8047&dtlAncmSn=1&schdSe=MO5005&aplySn=1&searchCondition=&searchKeyword=&pageIndex=1"
+  },
+  {
+   "source": "SMTECH",
+   "agency": "SMTECH",
+   "title": "2027년도 5극3특 성장엔진 사업화 지원사업 모집 공고 (강원도)",
+   "category": "5극3특 성장엔진 사업화 지원(강원도)",
+   "summary": null,
+   "applyStart": "2027-01-11",
+   "applyEnd": "2027-01-22",
+   "announcedAt": "2026-12-21",
+   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02893&buclCd=S8045&dtlAncmSn=1&schdSe=MO5005&aplySn=1&searchCondition=&searchKeyword=&pageIndex=1"
+  },
+  {
+   "source": "SMTECH",
+   "agency": "SMTECH",
+   "title": "2027년도 5극3특 성장엔진 사업화 지원사업 모집 공고 (전북도)",
+   "category": "5극3특 성장엔진 사업화 지원(전북도)",
+   "summary": null,
+   "applyStart": "2027-01-11",
+   "applyEnd": "2027-01-22",
+   "announcedAt": "2026-12-21",
+   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02894&buclCd=S8046&dtlAncmSn=1&schdSe=MO5005&aplySn=1&searchCondition=&searchKeyword=&pageIndex=1"
+  },
+  {
+   "source": "SMTECH",
+   "agency": "SMTECH",
+   "title": "2027년도 5극3특 성장엔진 사업화 지원사업 모집 공고 (중부권)",
+   "category": "5극3특 성장엔진 사업화 지원(중부권)",
+   "summary": null,
+   "applyStart": "2027-01-11",
+   "applyEnd": "2027-01-22",
+   "announcedAt": "2026-12-21",
+   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02892&buclCd=S8044&dtlAncmSn=1&schdSe=MO5005&aplySn=1&searchCondition=&searchKeyword=&pageIndex=1"
   }
  ]
 }
