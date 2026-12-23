@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-22T03:44:20.944Z",
+ "fetchedAt": "2026-12-23T03:12:08.521Z",
  "sources": [
   {
    "name": "전남테크노파크 (JNTP)",
@@ -652,6 +652,17 @@
   {
    "source": "JNTP",
    "agency": "전남테크노파크",
+   "title": "2026년 나주형 청년 에너지 창업 사관학교(직·주·락·비) 사업 2차 수행기업 모집",
+   "category": "비R&D",
+   "summary": null,
+   "applyStart": "2026-12-23",
+   "applyEnd": "2026-12-31",
+   "announcedAt": "2026-12-22",
+   "url": "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view&bisProjAnnceIdx=A2026-000092"
+  },
+  {
+   "source": "JNTP",
+   "agency": "전남테크노파크",
    "title": "2026년 밀집지역 소재 중소기업 한국은행 C2자금 지원대상 확인서 발급 신청 접수",
    "category": "비R&D",
    "summary": null,
@@ -681,6 +692,17 @@
    "applyEnd": "2026-12-31",
    "announcedAt": "2026-10-01",
    "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02847&buclCd=S6041&dtlAncmSn=12&schdSe=MO5005&aplySn=1&searchCondition=&searchKeyword=&pageIndex=1"
+  },
+  {
+   "source": "JNTP",
+   "agency": "전남테크노파크",
+   "title": "전남농공단지 기업맞춤형 특화지원사업 모집공고",
+   "category": "비R&D",
+   "summary": null,
+   "applyStart": "2026-12-22",
+   "applyEnd": "2027-01-12",
+   "announcedAt": "2026-12-22",
+   "url": "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view&bisProjAnnceIdx=A2026-000091"
   },
   {
    "source": "JNTP",
