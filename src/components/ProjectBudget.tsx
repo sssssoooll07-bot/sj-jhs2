@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { EditableTable, dateStr, type Col } from "@/components/EditableTable";
 import { fmtKWon, fmtDate, type Data, type Project, type BudgetItem, type BudgetUsage, type BudgetDetail } from "@/lib/excel";
+import { useAgreementFiles } from "@/lib/agreement-files";
+import { LEDGER_CFG, fillLedger } from "@/lib/ledger";
 
 const won = (v: number | null | undefined) => (v == null ? "—" : v.toLocaleString("ko-KR"));
 
@@ -161,6 +163,21 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
     return <p className="text-sm text-slate-400">이 과제의 사업비 내역이 없습니다. &apos;비목 추가&apos;로 비목을 등록하면 사용내역을 입력할 수 있습니다.</p>;
   }
 
+  // 지출부(정부양식) 다운로드 — 템플릿이 있는 과제만
+  const { list, getViewUrl } = useAgreementFiles();
+  const ledgerCfg = LEDGER_CFG[p.code];
+  const ledgerTmpl = ledgerCfg ? list("budget").find((d) => d.name.includes("지출부") && d.name.includes(p.code)) : undefined;
+  async function downloadLedger() {
+    if (!ledgerCfg || !ledgerTmpl) return;
+    const url = await getViewUrl(ledgerTmpl);
+    const out = await fillLedger(await (await fetch(url)).arrayBuffer(), data, p, ledgerCfg);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+    a.download = `지출부_${p.title}.xlsx`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
   // 비목 + 사용내역을 엑셀(xlsx)로 바로 내려받기 (템플릿 불필요)
   async function downloadExcel() {
     const XLSX = await import("xlsx");
@@ -195,8 +212,14 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
         sheetName="사업비" toSheetRow={budgetRow} blank={{ code: p.code, category: "", planKWon: null, finalKWon: null, execKWon: null, note: null }}
         requiredKey="category" addLabel="비목 추가" entityLabel="비목"
         emptyMessage="등록된 비목이 없습니다. '비목 추가'로 세목을 등록하세요."
-        toolbarLeft={<button type="button" onClick={downloadExcel} title="비목·사용내역을 엑셀로 다운로드"
-          className="inline-flex items-center gap-1 rounded-md border border-emerald-300 bg-white px-2.5 py-1 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-50">📥 엑셀 다운로드</button>}
+        toolbarLeft={<span className="inline-flex flex-wrap items-center gap-1.5">
+          {ledgerCfg && ledgerTmpl && (
+            <button type="button" onClick={downloadLedger} title="정부양식 지출부(비목·세목별)로 다운로드"
+              className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-emerald-700">📑 지출부 다운로드</button>
+          )}
+          <button type="button" onClick={downloadExcel} title="비목·사용내역을 엑셀로 다운로드"
+            className="inline-flex items-center gap-1 rounded-md border border-emerald-300 bg-white px-2.5 py-1 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-50">📥 엑셀 다운로드</button>
+        </span>}
       />
 
       <div className={`grid grid-cols-2 gap-3 ${tot.inKind > 0 ? "sm:grid-cols-3 lg:grid-cols-5" : "sm:grid-cols-4"}`}>
