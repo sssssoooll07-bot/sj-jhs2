@@ -161,6 +161,23 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
     return <p className="text-sm text-slate-400">이 과제의 사업비 내역이 없습니다. &apos;비목 추가&apos;로 비목을 등록하면 사용내역을 입력할 수 있습니다.</p>;
   }
 
+  // 비목 + 사용내역을 엑셀(xlsx)로 바로 내려받기 (템플릿 불필요)
+  async function downloadExcel() {
+    const XLSX = await import("xlsx");
+    const wb = XLSX.utils.book_new();
+    const itemRows = items.map((b) => {
+      const e = usedWon(b.category), f = b.finalKWon ?? 0;
+      return { 비목: b.category, "최초계획(원)": b.planKWon ?? 0, "최종변경(원)": f, "집행공급가(원)": e, "잔액(원)": f - e, "집행율(%)": f ? Math.round((e / f) * 100) : 0 };
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(itemRows), "비목");
+    const usageRows = data.budgetUsages
+      .filter((u) => u.code === p.code && u.category !== RESTORE_CAT)
+      .sort((a, b) => +(a.usedAt ?? 0) - +(b.usedAt ?? 0))
+      .map((u) => ({ 집행일: dateStr(u.usedAt) ?? "", 비목: u.category, 적요: u.desc ?? "", 거래처: u.payee ?? "", "공급가(원)": u.amountKWon ?? 0, "부가세(원)": u.vatKWon ?? 0, "총액(원)": u.grossKWon ?? ((u.amountKWon ?? 0) + (u.vatKWon ?? 0)) }));
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(usageRows), "사용내역");
+    XLSX.writeFile(wb, `${p.title}_사업비.xlsx`);
+  }
+
   return (
     <div className="space-y-4">
       {showSummary && (
@@ -178,6 +195,8 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
         sheetName="사업비" toSheetRow={budgetRow} blank={{ code: p.code, category: "", planKWon: null, finalKWon: null, execKWon: null, note: null }}
         requiredKey="category" addLabel="비목 추가" entityLabel="비목"
         emptyMessage="등록된 비목이 없습니다. '비목 추가'로 세목을 등록하세요."
+        toolbarLeft={<button type="button" onClick={downloadExcel} title="비목·사용내역을 엑셀로 다운로드"
+          className="inline-flex items-center gap-1 rounded-md border border-emerald-300 bg-white px-2.5 py-1 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-50">📥 엑셀 다운로드</button>}
       />
 
       <div className={`grid grid-cols-2 gap-3 ${tot.inKind > 0 ? "sm:grid-cols-3 lg:grid-cols-5" : "sm:grid-cols-4"}`}>
