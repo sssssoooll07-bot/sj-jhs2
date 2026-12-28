@@ -183,23 +183,6 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
-  // 비목 + 사용내역을 엑셀(xlsx)로 바로 내려받기 (템플릿 불필요)
-  async function downloadExcel() {
-    const XLSX = await import("xlsx");
-    const wb = XLSX.utils.book_new();
-    const itemRows = items.map((b) => {
-      const e = usedWon(b.category), f = b.finalKWon ?? 0;
-      return { 비목: b.category, "최초계획(원)": b.planKWon ?? 0, "최종변경(원)": f, "집행공급가(원)": e, "잔액(원)": f - e, "집행율(%)": f ? Math.round((e / f) * 100) : 0 };
-    });
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(itemRows), "비목");
-    const usageRows = data.budgetUsages
-      .filter((u) => u.code === p.code && u.category !== RESTORE_CAT)
-      .sort((a, b) => +(a.usedAt ?? 0) - +(b.usedAt ?? 0))
-      .map((u) => ({ 집행일: dateStr(u.usedAt) ?? "", 비목: u.category, 적요: u.desc ?? "", 거래처: u.payee ?? "", "공급가(원)": u.amountKWon ?? 0, "부가세(원)": u.vatKWon ?? 0, "총액(원)": u.grossKWon ?? ((u.amountKWon ?? 0) + (u.vatKWon ?? 0)) }));
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(usageRows), "사용내역");
-    XLSX.writeFile(wb, `${p.title}_사업비.xlsx`);
-  }
-
   return (
     <div className="space-y-4">
       {showSummary && (
@@ -217,14 +200,10 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
         sheetName="사업비" toSheetRow={budgetRow} blank={{ code: p.code, category: "", planKWon: null, finalKWon: null, execKWon: null, note: null }}
         requiredKey="category" addLabel="비목 추가" entityLabel="비목"
         emptyMessage="등록된 비목이 없습니다. '비목 추가'로 세목을 등록하세요."
-        toolbarLeft={<span className="inline-flex flex-wrap items-center gap-1.5">
-          {items.length > 0 && (
-            <button type="button" onClick={() => setShowLedger(true)} title="지출부 미리보기 (다운로드는 미리보기 안에서)"
-              className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-emerald-700">📑 지출부 미리보기</button>
-          )}
-          <button type="button" onClick={downloadExcel} title="비목·사용내역을 엑셀로 다운로드"
-            className="inline-flex items-center gap-1 rounded-md border border-emerald-300 bg-white px-2.5 py-1 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-50">📥 엑셀 다운로드</button>
-        </span>}
+        toolbarLeft={items.length > 0 ? (
+          <button type="button" onClick={() => setShowLedger(true)} title="지출부 미리보기 (다운로드는 미리보기 안에서)"
+            className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-emerald-700">📑 지출부 미리보기</button>
+        ) : undefined}
       />
 
       <div className={`grid grid-cols-2 gap-3 ${tot.inKind > 0 ? "sm:grid-cols-3 lg:grid-cols-5" : "sm:grid-cols-4"}`}>
@@ -367,7 +346,7 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
               <div className="flex items-center gap-2 border-b border-slate-200 px-4 py-3">
                 <h3 className="text-sm font-bold text-slate-800">📑 지출부 미리보기 — {p.title}</h3>
                 <div className="ml-auto flex items-center gap-2">
-                  <button type="button" onClick={downloadLedger} className="rounded-md bg-emerald-600 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-emerald-700">📥 엑셀 다운로드</button>
+                  <button type="button" onClick={downloadLedger} className="rounded-md bg-emerald-600 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-emerald-700">📥 지출부 다운로드</button>
                   <button type="button" onClick={() => setShowLedger(false)} className="rounded-md border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50">닫기</button>
                 </div>
               </div>
@@ -413,7 +392,7 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
                     )}
                   </tbody>
                 </table>
-                <p className="mt-2 text-[11px] text-slate-400">※ 공급가 기준 · 부가세복원 제외. &apos;엑셀 다운로드&apos;로 지출부(xlsx)를 받습니다{ledgerTmpl ? " (정부양식 템플릿)" : ""}.</p>
+                <p className="mt-2 text-[11px] text-slate-400">※ 공급가 기준 · 부가세복원 제외. &apos;지출부 다운로드&apos;로 xlsx를 받습니다{ledgerTmpl ? " (정부양식 템플릿)" : ""}.</p>
               </div>
             </div>
           </div>
