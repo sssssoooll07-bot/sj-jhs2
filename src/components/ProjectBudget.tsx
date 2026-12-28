@@ -201,8 +201,8 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
         requiredKey="category" addLabel="비목 추가" entityLabel="비목"
         emptyMessage="등록된 비목이 없습니다. '비목 추가'로 세목을 등록하세요."
         toolbarLeft={items.length > 0 ? (
-          <button type="button" onClick={() => setShowLedger(true)} title="지출부 미리보기 (다운로드는 미리보기 안에서)"
-            className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-emerald-700">📑 지출부 미리보기</button>
+          <button type="button" onClick={() => setShowLedger(true)} title="지출부 내역 (다운로드는 창 안에서)"
+            className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-emerald-700">📑 지출부 내역</button>
         ) : undefined}
       />
 
@@ -344,7 +344,7 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setShowLedger(false)}>
             <div className="flex max-h-[90vh] w-full max-w-6xl flex-col rounded-xl bg-white shadow-xl" onClick={(e) => e.stopPropagation()}>
               <div className="flex items-center gap-2 border-b border-slate-200 px-4 py-3">
-                <h3 className="text-sm font-bold text-slate-800">📑 지출부 미리보기 — {p.title}</h3>
+                <h3 className="text-sm font-bold text-slate-800">📑 지출부 내역 — {p.title}</h3>
                 <div className="ml-auto flex items-center gap-2">
                   <button type="button" onClick={downloadLedger} className="rounded-md bg-emerald-600 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-emerald-700">📥 지출부 다운로드</button>
                   <button type="button" onClick={() => setShowLedger(false)} className="rounded-md border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50">닫기</button>
