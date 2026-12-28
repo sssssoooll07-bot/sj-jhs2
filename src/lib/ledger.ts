@@ -71,6 +71,27 @@ export async function fillLedger(buf: ArrayBuffer, data: Data, p: Project, cfg: 
   return wb.xlsx.writeBuffer() as Promise<ArrayBuffer>;
 }
 
+/** 지출부 미리보기용 데이터 모델(화면 표 렌더링) — 비목 단위. */
+export function ledgerView(data: Data, p: Project) {
+  const items = data.budgetItems.filter((b) => b.code === p.code && b.category);
+  const cats = items.map((b) => b.category as string);
+  const usages = data.budgetUsages
+    .filter((u) => u.code === p.code && u.category !== "부가세복원")
+    .sort((a, b) => +(a.usedAt ?? 0) - +(b.usedAt ?? 0));
+  const exec = cats.map((cat) => usages.filter((u) => u.category === cat).reduce((s, u) => s + (u.amountKWon ?? 0), 0));
+  const budget = {
+    plan: items.map((b) => b.planKWon ?? 0),
+    final: items.map((b) => b.finalKWon ?? 0),
+    exec,
+    bal: items.map((b, i) => (b.finalKWon ?? 0) - exec[i]),
+  };
+  const rows = usages.map((u) => ({
+    date: u.usedAt, desc: u.desc ?? "", payee: u.payee ?? "", cat: u.category,
+    amt: u.amountKWon ?? 0, vat: u.vatKWon ?? 0, tot: u.grossKWon ?? ((u.amountKWon ?? 0) + (u.vatKWon ?? 0)),
+  }));
+  return { cats, budget, rows };
+}
+
 /** 템플릿이 없는 과제용 — 과제의 비목을 열로 한 범용 지출부를 생성한다(같은 양식, 비목만 교체). */
 export async function buildGenericLedger(data: Data, p: Project): Promise<ArrayBuffer> {
   const ExcelJS = (await import("exceljs")).default;

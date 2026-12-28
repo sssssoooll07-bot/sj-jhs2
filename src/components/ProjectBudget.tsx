@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { EditableTable, dateStr, type Col } from "@/components/EditableTable";
 import { fmtKWon, fmtDate, type Data, type Project, type BudgetItem, type BudgetUsage, type BudgetDetail } from "@/lib/excel";
 import { useAgreementFiles } from "@/lib/agreement-files";
-import { LEDGER_CFG, fillLedger, buildGenericLedger } from "@/lib/ledger";
+import { LEDGER_CFG, fillLedger, buildGenericLedger, ledgerView } from "@/lib/ledger";
 
 const won = (v: number | null | undefined) => (v == null ? "—" : v.toLocaleString("ko-KR"));
 
@@ -26,6 +26,7 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
   const [showUsage, setShowUsage] = useState(false); // true면 전체보기(일자순)
   const [selCat, setSelCat] = useState<string | null>(null); // 선택한 비목(비목별 입력)
   const [selItem, setSelItem] = useState<string | null>(null); // 선택한 세부항목(회의비/여비/소모품비 등)
+  const [showLedger, setShowLedger] = useState(false); // 지출부 미리보기 모달
   useEffect(() => { setShowRestore(false); setShowUsage(false); setSelCat(null); setSelItem(null); }, [p.code]);
 
   const now = new Date();
@@ -218,8 +219,8 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
         emptyMessage="등록된 비목이 없습니다. '비목 추가'로 세목을 등록하세요."
         toolbarLeft={<span className="inline-flex flex-wrap items-center gap-1.5">
           {items.length > 0 && (
-            <button type="button" onClick={downloadLedger} title="사업비 비목별 지출부로 다운로드"
-              className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-emerald-700">📑 지출부 다운로드</button>
+            <button type="button" onClick={() => setShowLedger(true)} title="지출부 미리보기 (다운로드는 미리보기 안에서)"
+              className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-emerald-700">📑 지출부 미리보기</button>
           )}
           <button type="button" onClick={downloadExcel} title="비목·사용내역을 엑셀로 다운로드"
             className="inline-flex items-center gap-1 rounded-md border border-emerald-300 bg-white px-2.5 py-1 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-50">📥 엑셀 다운로드</button>
@@ -352,6 +353,72 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
           </div>
         )}
       </div>
+
+      {/* 지출부 미리보기 모달 — 보고 나서 다운로드는 여기서 따로 */}
+      {showLedger && (() => {
+        const lv = ledgerView(data, p);
+        const sumVat = lv.rows.reduce((s, r) => s + r.vat, 0);
+        const sumTot = lv.rows.reduce((s, r) => s + r.tot, 0);
+        const bRows: [string, number[]][] = [["최초계획", lv.budget.plan], ["최종변경", lv.budget.final], ["집행", lv.budget.exec], ["집행잔액", lv.budget.bal]];
+        const nCol = lv.cats.length + 5;
+        return (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setShowLedger(false)}>
+            <div className="flex max-h-[90vh] w-full max-w-6xl flex-col rounded-xl bg-white shadow-xl" onClick={(e) => e.stopPropagation()}>
+              <div className="flex items-center gap-2 border-b border-slate-200 px-4 py-3">
+                <h3 className="text-sm font-bold text-slate-800">📑 지출부 미리보기 — {p.title}</h3>
+                <div className="ml-auto flex items-center gap-2">
+                  <button type="button" onClick={downloadLedger} className="rounded-md bg-emerald-600 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-emerald-700">📥 엑셀 다운로드</button>
+                  <button type="button" onClick={() => setShowLedger(false)} className="rounded-md border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50">닫기</button>
+                </div>
+              </div>
+              <div className="overflow-auto p-4">
+                <table className="w-full border-collapse text-[11px]">
+                  <thead>
+                    <tr className="bg-slate-100 text-slate-600">
+                      <th className="whitespace-nowrap border border-slate-300 px-1.5 py-1">집행일</th>
+                      <th className="border border-slate-300 px-1.5 py-1 text-left">적요</th>
+                      <th className="border border-slate-300 px-1.5 py-1 text-left">거래처</th>
+                      {lv.cats.map((c) => <th key={c} className="whitespace-nowrap border border-slate-300 px-1.5 py-1">{c}</th>)}
+                      <th className="border border-slate-300 px-1.5 py-1">부가세</th>
+                      <th className="border border-slate-300 px-1.5 py-1">총액</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {bRows.map(([label, vals]) => (
+                      <tr key={label} className="bg-amber-50 font-semibold text-slate-700">
+                        <td className="border border-slate-300 px-1.5 py-1 text-center" colSpan={3}>{label}</td>
+                        {vals.map((v, i) => <td key={i} className="border border-slate-300 px-1.5 py-1 text-right">{won(v)}</td>)}
+                        <td className="border border-slate-300" /><td className="border border-slate-300" />
+                      </tr>
+                    ))}
+                    {lv.rows.length === 0 ? (
+                      <tr><td colSpan={nCol} className="border border-slate-300 py-4 text-center text-slate-400">집행내역이 없습니다.</td></tr>
+                    ) : lv.rows.map((r, ri) => (
+                      <tr key={ri} className="hover:bg-slate-50">
+                        <td className="whitespace-nowrap border border-slate-300 px-1.5 py-1 text-center">{dateStr(r.date) ?? ""}</td>
+                        <td className="border border-slate-300 px-1.5 py-1">{r.desc}</td>
+                        <td className="border border-slate-300 px-1.5 py-1">{r.payee}</td>
+                        {lv.cats.map((c) => <td key={c} className="border border-slate-300 px-1.5 py-1 text-right">{r.cat === c ? won(r.amt) : ""}</td>)}
+                        <td className="border border-slate-300 px-1.5 py-1 text-right">{r.vat ? won(r.vat) : ""}</td>
+                        <td className="border border-slate-300 px-1.5 py-1 text-right">{won(r.tot)}</td>
+                      </tr>
+                    ))}
+                    {lv.rows.length > 0 && (
+                      <tr className="bg-slate-100 font-semibold text-slate-700">
+                        <td className="border border-slate-300 px-1.5 py-1 text-center" colSpan={3}>합계</td>
+                        {lv.cats.map((c, i) => <td key={c} className="border border-slate-300 px-1.5 py-1 text-right">{won(lv.budget.exec[i])}</td>)}
+                        <td className="border border-slate-300 px-1.5 py-1 text-right">{won(sumVat)}</td>
+                        <td className="border border-slate-300 px-1.5 py-1 text-right">{won(sumTot)}</td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+                <p className="mt-2 text-[11px] text-slate-400">※ 공급가 기준 · 부가세복원 제외. &apos;엑셀 다운로드&apos;로 지출부(xlsx)를 받습니다{ledgerTmpl ? " (정부양식 템플릿)" : ""}.</p>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }
