@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { EditableTable, dateStr, type Col } from "@/components/EditableTable";
 import { fmtKWon, fmtDate, type Data, type Project, type BudgetItem, type BudgetUsage, type BudgetDetail } from "@/lib/excel";
 import { useAgreementFiles } from "@/lib/agreement-files";
-import { LEDGER_CFG, fillLedger } from "@/lib/ledger";
+import { LEDGER_CFG, fillLedger, buildGenericLedger } from "@/lib/ledger";
 
 const won = (v: number | null | undefined) => (v == null ? "—" : v.toLocaleString("ko-KR"));
 
@@ -168,9 +168,13 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
   const ledgerCfg = LEDGER_CFG[p.code];
   const ledgerTmpl = ledgerCfg ? list("budget").find((d) => d.name.includes("지출부") && d.name.includes(p.code)) : undefined;
   async function downloadLedger() {
-    if (!ledgerCfg || !ledgerTmpl) return;
-    const url = await getViewUrl(ledgerTmpl);
-    const out = await fillLedger(await (await fetch(url)).arrayBuffer(), data, p, ledgerCfg);
+    let out: ArrayBuffer;
+    if (ledgerCfg && ledgerTmpl) {
+      const url = await getViewUrl(ledgerTmpl);
+      out = await fillLedger(await (await fetch(url)).arrayBuffer(), data, p, ledgerCfg);
+    } else {
+      out = await buildGenericLedger(data, p); // 템플릿 없는 과제 — 자기 비목으로 생성
+    }
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
     a.download = `지출부_${p.title}.xlsx`;
@@ -213,8 +217,8 @@ export function ProjectBudget({ data, p, showSummary = false }: { data: Data; p:
         requiredKey="category" addLabel="비목 추가" entityLabel="비목"
         emptyMessage="등록된 비목이 없습니다. '비목 추가'로 세목을 등록하세요."
         toolbarLeft={<span className="inline-flex flex-wrap items-center gap-1.5">
-          {ledgerCfg && ledgerTmpl && (
-            <button type="button" onClick={downloadLedger} title="정부양식 지출부(비목·세목별)로 다운로드"
+          {items.length > 0 && (
+            <button type="button" onClick={downloadLedger} title="사업비 비목별 지출부로 다운로드"
               className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-emerald-700">📑 지출부 다운로드</button>
           )}
           <button type="button" onClick={downloadExcel} title="비목·사용내역을 엑셀로 다운로드"
